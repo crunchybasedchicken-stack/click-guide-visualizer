@@ -10,13 +10,22 @@ namespace cgv {
 
 namespace {
 
-constexpr std::array<const char*, 4> kSupportedFormats = {"gdr", "gdr2", "mhr", "json"};
+constexpr std::array<const char*, 11> kSupportedFormats = {
+    "gdr", "gdr2", "mhr", "json", "tasbot",
+    "zbot", "zbot_frame", "echo", "replaybot", "ybot", "rush"};
 
 int formatRank(std::string const& format) {
     if (format == "gdr2") return 0;
     if (format == "gdr") return 1;
     if (format == "mhr") return 2;
     if (format == "json") return 3;
+    if (format == "tasbot") return 4;
+    if (format == "zbot_frame") return 5;
+    if (format == "zbot") return 6;
+    if (format == "echo") return 7;
+    if (format == "replaybot") return 8;
+    if (format == "rush") return 9;
+    if (format == "ybot") return 10;
     return 99;
 }
 
@@ -87,6 +96,11 @@ std::string OnlineMacro::extension() const {
     if (format == "gdr2") return ".gdr2";
     if (format == "mhr") return ".mhr";
     if (format == "json") return ".json";
+    if (format == "tasbot") return ".json";
+    if (format == "zbot" || format == "zbot_frame" || format == "echo" ||
+        format == "replaybot" || format == "ybot" || format == "rush") {
+        return ".zbf";
+    }
     return ".gdr";
 }
 

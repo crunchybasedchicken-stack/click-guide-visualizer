@@ -4,10 +4,12 @@
 #include "parse/JsonMacroParser.hpp"
 #include "parse/MsgpackDecoder.hpp"
 #include "parse/NestingGuard.hpp"
+#include "parse/ZbotParser.hpp"
 
 #include <cctype>
 #include <cstdint>
 #include <fstream>
+#include <span>
 #include <system_error>
 #include <vector>
 
@@ -20,6 +22,7 @@ constexpr size_t kMagicLength = 3;
 enum class MacroFlavour {
     Gdr2,
     Json,
+    Zbot,
     LegacyMsgpack,
 };
 
@@ -39,6 +42,7 @@ bool startsWithJsonToken(std::vector<uint8_t> const& bytes) {
 MacroFlavour sniffFlavour(std::vector<uint8_t> const& bytes) {
     if (startsWithGdrMagic(bytes)) return MacroFlavour::Gdr2;
     if (startsWithJsonToken(bytes)) return MacroFlavour::Json;
+    if (looksLikeZbot(std::span<const uint8_t>(bytes.data(), bytes.size()))) return MacroFlavour::Zbot;
     return MacroFlavour::LegacyMsgpack;
 }
 
@@ -100,6 +104,9 @@ MacroLoadResult dispatchByFlavour(MacroFlavour flavour, std::vector<uint8_t> con
                               parseGdr2(std::span<const uint8_t>(bytes.data(), bytes.size())));
         case MacroFlavour::Json:
             return parseJsonBytes(bytes);
+        case MacroFlavour::Zbot:
+            return std::visit([](auto&& value) -> MacroLoadResult { return std::move(value); },
+                              parseZbot(std::span<const uint8_t>(bytes.data(), bytes.size())));
         case MacroFlavour::LegacyMsgpack:
             return parseLegacyMsgpack(bytes);
     }

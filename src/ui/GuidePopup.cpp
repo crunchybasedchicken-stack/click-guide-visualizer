@@ -11,6 +11,7 @@
 
 #include <Geode/binding/ButtonSprite.hpp>
 #include "ui/ThanksPopup.hpp"
+#include "ui/UpdatePrompt.hpp"
 #include <Geode/binding/FLAlertLayer.hpp>
 #include <Geode/loader/Mod.hpp>
 #include <Geode/ui/GeodeUI.hpp>
@@ -82,6 +83,7 @@ bool GuidePopup::init() {
     buildStatusLabel();
     rebuildList();
     refreshStatus();
+    checkForUpdateOnce();
 
     return true;
 }

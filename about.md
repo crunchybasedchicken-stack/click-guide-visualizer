@@ -15,7 +15,7 @@ pause in a level and hit the green button, then either
 
 online is off by default, turn on **Find Macros Online** in the settings first
 
-reads gdr, gdr2, mhr and json, it works out the format from the file itself so the extension doesnt matter
+reads gdr, gdr2, mhr, json, tasbot, zbot, zbot frame, echo, replaybot, ybot and rush, it works out the format from the file itself so the extension doesnt matter
 
 ## two ways to see it
 

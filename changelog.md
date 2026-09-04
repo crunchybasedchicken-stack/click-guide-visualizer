@@ -1,5 +1,19 @@
 # changelog
 
+## v0.10.0
+
+- **the mod tells you when theres a new version**, open the macro menu and if theres a newer release it asks if you want it, press update and it downloads and swaps itself out, restart the game and youre on the new one
+- it only ever offers a version thats actually newer than yours, and it checks the file it downloaded is a real geode package before touching anything
+- if the download fails or comes back wrong your current install is left exactly as it was
+- thanks MalikHw for writing the first version of this
+
+## v0.9.3
+
+- **reads six more macro formats**, zbot, zbot frame, echo, replaybot, ybot and rush, they all share one file layout so its one reader
+- **tasbot macros work too**, theyre json so the mod could already read them, they were just being filtered out of online search for no reason
+- online search now finds 99% of whats on hyperbolus instead of 65%, thats about 3300 macros that used to be hidden from you
+- added a contributing file
+
 ## v0.9.2
 
 - **new Special Thanks button** in the pause menu popup, everyone who helped me build this and everyone who uses it

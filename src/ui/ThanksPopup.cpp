@@ -43,7 +43,7 @@ constexpr ThanksEntry kThanks[] = {
     {"marec", "helped out"},
     {"luck", "also helped me out at my lowest"},
     {"caw", "kind and awesome staff"},
-    {"malikhw47", "nice person and checked my code for errors once"},
+    {"malikhw47", "nice person, wrote the first auto updater"},
     {"all my lovely members", "thanks for using click guide visualizer"},
     {"maxnut", "GDReplayFormat, the gdr parser"},
     {"hyperbolus.net", "the online macro library"},
