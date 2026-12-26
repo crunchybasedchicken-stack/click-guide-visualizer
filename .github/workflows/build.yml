@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 env:
-  GEODE_VERSION: 5.8.2
+  GEODE_VERSION: 6.1.0
   MOD_ID: geekedgdplayer.click-guide-visualizer
 
 jobs:
